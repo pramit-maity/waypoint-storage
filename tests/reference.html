@@ -1,0 +1,121 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Waypoint storage comparison</title>
+<h1>Storage behavior checks</h1><pre id="log">Running…</pre>
+<script>
+const state = {};
+function idb(req) {
+  return new Promise((ok, fail) => {
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => fail(req.error);
+  });
+}
+function store(name = "orders") {
+  return state.database.transaction(name,"readwrite").objectStore(name);
+}
+async function dbOpen(version) {
+  const req = indexedDB.open("shop",version);
+  req.onupgradeneeded = () => {
+    const db = req.result;
+    const orders = db.createObjectStore("orders",{keyPath:"id",autoIncrement:true});
+    orders.createIndex("user","name",{unique:true});
+    orders.createIndex("tags","tags",{multiEntry:true});
+    db.createObjectStore("misc");
+  };
+  return idb(req);
+}
+async function write(content) {
+  const root=await navigator.storage.getDirectory();
+  const f=await root.getFileHandle("hello.bin",{create:true});
+  const w=await f.createWritable();
+  await w.write(Uint8Array.from(atob(content),c=>c.charCodeAt(0)));
+  await w.close();
+}
+async function read() {
+  const root=await navigator.storage.getDirectory();
+  const f=await root.getFileHandle("hello.bin");
+  const data=await (await f.getFile()).arrayBuffer();
+  return btoa(String.fromCharCode(...new Uint8Array(data)));
+}
+async function addStore() {
+ state.database.close();
+ const open=indexedDB.open("shop",2);
+ open.onupgradeneeded=()=>{
+  const books=open.result.createObjectStore("books",{keyPath:["author","id"]});
+  books.createIndex("title",["author","title"],{unique:true});
+  books.createIndex("author","author");
+ };
+ state.database=await idb(open);
+ return state.database.version;
+}
+async function root(){return navigator.storage.getDirectory()}
+async function syncIO(cmd) {
+ if (!state.worker) {
+  const program="let file; onmessage="+(async ({data})=>{
+   try {
+    let result;
+    if(data.action==="open") {
+     const d=await navigator.storage.getDirectory();
+     const handle=await d.getFileHandle("hello.bin");
+     file=await handle.createSyncAccessHandle();
+    } else if(data.action==="write") {
+     result=file.write(Uint8Array.from(data.bytes),{at:data.at});
+    } else if(data.action==="read"){
+     const bytes=new Uint8Array(data.length);
+     const count=file.read(bytes,{at:data.at});
+     result=btoa(String.fromCharCode(...bytes.slice(0,count)));
+    } else if(data.action==="size"){result=file.getSize();}
+    else if(data.action==="truncate"){file.truncate(data.size);}
+    else if(data.action==="flush"){file.flush();}
+    else if(data.action==="close"){file.close();}
+    postMessage({result});
+   } catch(e){postMessage({error:e.name});}
+  }).toString();
+  const uri=URL.createObjectURL(new Blob([program],{type:"text/javascript"}));
+  state.worker=new Worker(uri);
+  URL.revokeObjectURL(uri);
+ }
+ return new Promise((ok,fail)=>{
+  state.worker.onmessage=({data})=>data.error?fail({name:data.error}):ok(data.result);
+  state.worker.onerror=()=>fail({name:"WorkerError"});
+  state.worker.postMessage(cmd);
+ });
+}
+async function main() {
+  const suite=await (await fetch("/cases.json")).json();
+  suite.push(...await (await fetch("/extended.json")).json());
+  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+  const cases=[];
+  for (const {area,name,js} of suite) {
+    let result;
+    try { result=await new AsyncFunction("state",js)(state); }
+    catch(e) {result={error:e.name};}
+    cases.push({area,name,result:result===undefined?null:result});
+  }
+  const extra=[];
+  for (const {area,name,js} of await (await fetch("/clone.json")).json()) {
+    let result;
+    try { result=await new AsyncFunction(js)(); }
+    catch(e) {result={error:e.name};}
+    extra.push({area,name,result});
+  }
+  const v4=[];
+  for (const {area,name,js} of await (await fetch("/web4.json")).json()) {
+    let result;
+    try { result=await Promise.race([new AsyncFunction(js)(),new Promise((_,reject)=>setTimeout(()=>reject({name:"Timeout"}),4000))]); }
+    catch(e) {result={error:e.name};}
+    v4.push({area,name,result});
+  }
+  let imageProbe;
+  try {
+    const bytes=new Uint8ClampedArray(new ArrayBuffer(20),4,8);
+    bytes[0]=9;
+    const x=new ImageData(bytes,1,2,{colorSpace:"display-p3"}), y=structuredClone(x);
+    imageProbe=[x,y].map(i=>({width:i.width,height:i.height,first:i.data[0],space:String(i.colorSpace),offset:i.data.byteOffset}));
+  } catch(e) {imageProbe={error:e.name}}
+  const report={ua:navigator.userAgent,cases,extra,v4,imageProbe};
+  document.getElementById("log").textContent=JSON.stringify(report,null,2);
+  await fetch("/report",{method:"POST",body:JSON.stringify(report)});
+}
+main().catch(e=>document.getElementById("log").textContent=String(e));
+</script>

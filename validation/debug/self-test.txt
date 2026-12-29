@@ -1,0 +1,14 @@
+Waypoint Storage 0.4.0 | linux x86_64
+PASS  Encrypted profile across processes
+PASS  No tab state after restart
+PASS  Origin isolation
+PASS  Wrong passphrase rejected
+PASS  No plaintext test markers
+PASS  Message ports, browser values and IndexedDB events
+PASS  Native structured cloning
+PASS  Scheduled transactions and cancellation
+PASS  External permission scope and revocation
+PASS  Byte range served from cache
+PASS  Encrypted permission recovery and withdrawal
+PASS  Bundled behavioral checks
+127 / 127 stored comparison cases

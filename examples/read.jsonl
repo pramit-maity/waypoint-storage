@@ -1,0 +1,3 @@
+{"url":"https://tea.example/menu","tab":1,"ops":[{"op":"local","action":{"get":"theme"}},{"op":"session","action":{"get":"cart"}},{"op":"cookies","script":true},{"op":"worker","action":{"lookup":"/menu"}},{"op":"cache","action":{"match":{"request":{"url":"/menu"}}}}]}
+{"url":"https://other.example/","tab":1,"ops":[{"op":"local","action":{"get":"theme"}},{"op":"session","action":{"get":"cart"}},{"op":"cookies","script":true},{"op":"worker","action":{"lookup":"/menu"}},{"op":"cache","action":{"match":{"request":{"url":"/menu"}}}}]}
+{"admin":"inventory"}

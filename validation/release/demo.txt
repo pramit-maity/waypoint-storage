@@ -1,0 +1,5 @@
+Waypoint Storage | disposable profile
+PASS  Same session
+PASS  Unrelated origin sees no data
+PASS  Restart keeps theme and persistent cookie only
+PASS  Order and cached menu survive restart

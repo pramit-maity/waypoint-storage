@@ -1,0 +1,33 @@
+   Compiling waypoint-storage v0.4.0 (.)
+    Finished `release` profile [optimized] target(s) in 33.61s
+   Compiling waypoint-storage v0.4.0 (.)
+    Finished `release` profile [optimized] target(s) in 46.67s
+  Executable unittests src/lib.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/bef5fbe4462141a6/out/waypoint_storage-bef5fbe4462141a6.exe)
+  Executable unittests src/main.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/311fdd501351be7f/out/waypoint_storage-311fdd501351be7f.exe)
+  Executable tests/http3.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/b54fd31db59cc809/out/http3-b54fd31db59cc809.exe)
+  Executable tests/revalidation.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/6c490a372c85732b/out/revalidation-6c490a372c85732b.exe)
+  Executable tests/storage.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/142b4e5e4fe92784/out/storage-142b4e5e4fe92784.exe)
+  Executable tests/v2.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/cf5694fd555614c2/out/v2-cf5694fd555614c2.exe)
+  Executable tests/v3.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/ac957370c745b044/out/v3-ac957370c745b044.exe)
+  Executable tests/v4.rs (target/x86_64-pc-windows-gnu/release/build/waypoint-storage/4ea92f4adfc68346/out/v4-4ea92f4adfc68346.exe)
+    Checking waypoint-storage v0.4.0 (.)
+    Finished `release` profile [optimized] target(s) in 20.04s
+waypoint-storage.exe: PE32+ executable for MS Windows 5.02 (console), x86-64 (stripped to external PDB), 9 sections
+	DLL Name: bcryptprimitives.dll
+	DLL Name: kernel32.dll
+	DLL Name: kernel32.dll
+	DLL Name: kernel32.dll
+	DLL Name: ntdll.dll
+	DLL Name: api-ms-win-core-synch-l1-2-0.dll
+	DLL Name: ntdll.dll
+	DLL Name: ole32.dll
+	DLL Name: shell32.dll
+	DLL Name: user32.dll
+	DLL Name: userenv.dll
+	DLL Name: ws2_32.dll
+	DLL Name: ADVAPI32.dll
+	DLL Name: bcrypt.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: ntdll.dll
+e06b555248f9796c545b38aa2be289b2b3798bc82fc316953305186bffe97506  waypoint-storage.exe

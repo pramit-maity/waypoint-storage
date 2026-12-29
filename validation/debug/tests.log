@@ -1,0 +1,135 @@
+   Compiling waypoint-storage v0.4.0 (.)
+    Finished `test` profile [unoptimized] target(s) in 3.49s
+     Running unittests src/lib.rs (target/debug/build/waypoint-storage/db1cce28d2addad5/out/waypoint_storage-db1cce28d2addad5)
+
+running 1 test
+test vault::tests::authenticated_roundtrip_and_wrong_slot_rejection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/waypoint-storage/a6ad74805b9cd950/out/waypoint_storage-a6ad74805b9cd950)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/http3.rs (target/debug/build/waypoint-storage/e2026d35993d96cb/out/http3-e2026d35993d96cb)
+
+running 11 tests
+test conditional_precedence_and_strength ... ok
+test corrected_age_and_clock_rollback ... ok
+test explicit_redirects_and_negative_results ... ok
+test head_freshens_and_preserves_get_body ... ok
+test invalid_freshness_is_never_fresh ... ok
+test private_cache_requires_separate_credential_epochs ... ok
+test ranges_suffix_clamping_and_if_range ... ok
+test reject_wrong_lengths_weak_etags_and_conflicts ... ok
+test repeated_headers_and_whitespace ... ok
+test splice_requires_contiguous_verified_bytes ... ok
+test unsatisfiable_and_multi_range ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/revalidation.rs (target/debug/build/waypoint-storage/836cbb08e149eb4a/out/revalidation-836cbb08e149eb4a)
+
+running 6 tests
+test cache_only_staleness_and_mandatory_validation ... ok
+test loopback_get_then_conditional_304_then_cache_hit ... ok
+test merge_preserves_body_and_content_length ... ok
+test mismatched_and_uncacheable_304_are_not_reused ... ok
+test stale_response_cannot_overwrite_a_new_generation ... ok
+test unsafe_method_invalidates_same_origin_location_only ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/storage.rs (target/debug/build/waypoint-storage/f9075e2425af9cd9/out/storage-f9075e2425af9cd9)
+
+running 26 tests
+test binary_cache_never_returns_cookie_headers ... ok
+test canonical_origin_and_port_boundaries ... ok
+test change_records_suppress_no_ops ... ok
+test cli_recovers_after_invalid_batch ... ok
+test committed_data_survives_process_kill ... ok
+test comparison_suite_and_demo ... ok
+test constraint_conflict_rolls_back_every_store ... ok
+test cross_site_navigation_and_partitioned_cookies ... ok
+test host_cookie_scope_prefixes_and_public_suffixes ... ok
+test http_age_expiry_vary_and_invalidation ... ok
+test http_no_store_no_cache_and_credential_rules ... ok
+test invalid_file_does_not_get_replaced ... ok
+test partition_by_schemeful_site_including_private_suffixes ... ok
+test partition_clear_and_whole_profile_clear ... ok
+test private_profile_is_disposable ... ok
+test profile_and_partition_caps_are_atomic ... ok
+test quota_uses_utf16_and_rolls_back ... ok
+test reject_non_web_origins_and_credentials ... ok
+test restart_preserves_only_durable_data ... ok
+test schema_upgrade_refuses_duplicate_unique_values ... ok
+test script_and_insecure_requests_cannot_modify_protected_cookie ... ok
+test second_writer_cannot_open_same_profile ... ok
+test tab_copy_is_independent_but_local_is_shared ... ok
+test trust_required_for_worker_cache_and_files ... ok
+test virtual_files_reject_unsafe_names_and_invalid_data ... ok
+test worker_scope_lookup_survives_restart ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s
+
+     Running tests/v2.rs (target/debug/build/waypoint-storage/02794047f1ffdbbe/out/v2-02794047f1ffdbbe)
+
+running 12 tests
+test compound_indices_and_stable_unique_order ... ok
+test data_and_directory_hidden_and_wrong_password_fails ... ok
+test explicit_transaction_abort_and_scope_enforcement ... ok
+test independent_handles_atomic_offsets_and_tab_cleanup ... ok
+test lru_touches_and_preserves_durable_pin ... ok
+test migration_preserves_source_and_refuses_existing_destination ... ok
+test open_files_are_protected_from_eviction ... ok
+test oversized_batch_does_not_evict_anything ... ok
+test recursive_copy_move_and_directory_metadata_on_disk ... ok
+test short_secret_creates_no_file ... ok
+test structured_graph_keeps_cycles_blobs_and_shared_buffers ... ok
+test user_data_reclaims_replaceable_http_cache_first ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running tests/v3.rs (target/debug/build/waypoint-storage/6d562270f2153847/out/v3-6d562270f2153847)
+
+running 11 tests
+test abort_cancel_and_constraint_failure_rollback ... ok
+test directory_grants_create_and_confine ... ok
+test disjoint_writers_preserve_both_commits ... ok
+test external_grant_lifetime ... ok
+test js_promises_snapshot_and_reopen_in_new_realm ... ok
+test native_cloning ... ok
+test reject_links ... ok
+test require_activation_and_same_origin ... ok
+test scope_errors_and_partition_isolation ... ok
+test shared_readers_and_fair_writer ... ok
+test upgrade_waits_for_connection_and_transaction ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+     Running tests/v4.rs (target/debug/build/waypoint-storage/1fe93c5358fc1732/out/v4-1fe93c5358fc1732)
+
+running 12 tests
+test atomic_multipart_reassembly ... ok
+test bad_last_part_never_exposes_prefix ... ok
+test change_in_vary_or_encoding_requires_full_retry ... ok
+test folder_reopen_and_clear_site ... ok
+test malformed_multipart_preserves_known_good_entry ... ok
+test mode_only_if_cached_never_fetches ... ok
+test multipart_binary_roundtrip ... ok
+test native_web_api_cases ... ok
+test persisted_permissions_are_encrypted_and_origin_bound ... ok
+test persistent_reference_rejects_replaced_file ... ok
+test reads_large_file_with_chunk_limit_and_revocation ... ok
+test reload_no_store_and_revalidation ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.74s
+
+   Doc-tests waypoint_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,1155 @@
+{
+  "cases": [
+    {
+      "area": "localStorage",
+      "name": "Starts empty",
+      "result": 0
+    },
+    {
+      "area": "localStorage",
+      "name": "Missing entry",
+      "result": null
+    },
+    {
+      "area": "localStorage",
+      "name": "Exact Unicode",
+      "result": "\u099a\u09be \ud83c\udf75"
+    },
+    {
+      "area": "localStorage",
+      "name": "One key by position",
+      "result": "tea"
+    },
+    {
+      "area": "localStorage",
+      "name": "Overwrite preserves length",
+      "result": 1
+    },
+    {
+      "area": "localStorage",
+      "name": "Overwritten value",
+      "result": "20"
+    },
+    {
+      "area": "localStorage",
+      "name": "Empty key and value",
+      "result": ""
+    },
+    {
+      "area": "localStorage",
+      "name": "Prototype property as key",
+      "result": "safe"
+    },
+    {
+      "area": "localStorage",
+      "name": "Case-sensitive names",
+      "result": null
+    },
+    {
+      "area": "localStorage",
+      "name": "Missing removal is a no-op",
+      "result": 3
+    },
+    {
+      "area": "localStorage",
+      "name": "Remove an existing key",
+      "result": null
+    },
+    {
+      "area": "localStorage",
+      "name": "Out-of-range key",
+      "result": null
+    },
+    {
+      "area": "localStorage",
+      "name": "Clear all keys",
+      "result": 0
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Starts empty",
+      "result": 0
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Missing entry",
+      "result": null
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Exact Unicode",
+      "result": "\u099a\u09be \ud83c\udf75"
+    },
+    {
+      "area": "sessionStorage",
+      "name": "One key by position",
+      "result": "tea"
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Overwrite preserves length",
+      "result": 1
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Overwritten value",
+      "result": "20"
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Empty key and value",
+      "result": ""
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Prototype property as key",
+      "result": "safe"
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Case-sensitive names",
+      "result": null
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Missing removal is a no-op",
+      "result": 3
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Remove an existing key",
+      "result": null
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Out-of-range key",
+      "result": null
+    },
+    {
+      "area": "sessionStorage",
+      "name": "Clear all keys",
+      "result": 0
+    },
+    {
+      "area": "Cookies",
+      "name": "Host-only cookie",
+      "result": "lang=en"
+    },
+    {
+      "area": "Cookies",
+      "name": "Unrelated domain rejected",
+      "result": "lang=en"
+    },
+    {
+      "area": "Cookies",
+      "name": "HttpOnly via script rejected",
+      "result": "lang=en"
+    },
+    {
+      "area": "Cookies",
+      "name": "Other path hidden",
+      "result": "lang=en"
+    },
+    {
+      "area": "Cookies",
+      "name": "SameSite None needs Secure",
+      "result": "lang=en"
+    },
+    {
+      "area": "Cookies",
+      "name": "Replace value",
+      "result": "lang=bn"
+    },
+    {
+      "area": "Cookies",
+      "name": "Delete by Max-Age",
+      "result": ""
+    },
+    {
+      "area": "Cookies",
+      "name": "Expires in the past",
+      "result": ""
+    },
+    {
+      "area": "Cookies",
+      "name": "Max-Age overrides Expires",
+      "result": "fresh=1"
+    },
+    {
+      "area": "Cookies",
+      "name": "Negative lifetime",
+      "result": ""
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Create versioned stores",
+      "result": 1
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Initial inline key",
+      "result": 1
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Next generated key",
+      "result": 2
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Unique index rejects duplicate",
+      "result": {
+        "error": "ConstraintError"
+      }
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Failed write preserves generator",
+      "result": 3
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Explicit high key",
+      "result": 10
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Generator advances after high key",
+      "result": 11
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Primary key lookup",
+      "result": {
+        "id": 1,
+        "name": "Amy",
+        "tags": [
+          "a",
+          "a",
+          "c"
+        ]
+      }
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Missing primary key",
+      "result": null
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Count successful writes",
+      "result": 5
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Unique index lookup",
+      "result": 3
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Multientry de-duplication",
+      "result": 2
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Open range start",
+      "result": 3
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Reverse cursor",
+      "result": 11
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Empty open range rejected",
+      "result": {
+        "error": "DataError"
+      }
+    },
+    {
+      "area": "IndexedDB",
+      "name": "External key rejected on inline store",
+      "result": {
+        "error": "DataError"
+      }
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Delete an order",
+      "result": null
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Count after deletion",
+      "result": 4
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Clear records",
+      "result": null
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Clear preserves generator",
+      "result": 12
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Read array key",
+      "result": "array"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Read number key",
+      "result": "number"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Read date key",
+      "result": "date"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Read binary key",
+      "result": "binary"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Read text key",
+      "result": "text"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Key order 1",
+      "result": "number"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Key order 2",
+      "result": "date"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Key order 3",
+      "result": "text"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Key order 4",
+      "result": "binary"
+    },
+    {
+      "area": "IndexedDB",
+      "name": "Key order 5",
+      "result": "array"
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Missing cache",
+      "result": false
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Open named cache",
+      "result": null
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Known cache name",
+      "result": [
+        "items"
+      ]
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Put GET with Vary",
+      "result": null
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Vary mismatched",
+      "result": null
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Fragment ignored",
+      "result": "Tea"
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Query required",
+      "result": null
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Ignore query and Vary",
+      "result": "Tea"
+    },
+    {
+      "area": "Cache Storage",
+      "name": "POST has no default match",
+      "result": null
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Ignore method",
+      "result": "Tea"
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Partial response rejected",
+      "result": {
+        "error": "TypeError"
+      }
+    },
+    {
+      "area": "Cache Storage",
+      "name": "POST rejected",
+      "result": {
+        "error": "TypeError"
+      }
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Wildcard Vary rejected",
+      "result": {
+        "error": "TypeError"
+      }
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Store 404 response",
+      "result": null
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Search across caches",
+      "result": 404
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Delete existing response",
+      "result": true
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Delete absent response",
+      "result": false
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Delete cache",
+      "result": true
+    },
+    {
+      "area": "Cache Storage",
+      "name": "Removed cache stays absent",
+      "result": false
+    },
+    {
+      "area": "Origin-private files",
+      "name": "Absent file",
+      "result": {
+        "error": "NotFoundError"
+      }
+    },
+    {
+      "area": "Origin-private files",
+      "name": "Write bytes",
+      "result": null
+    },
+    {
+      "area": "Origin-private files",
+      "name": "Binary round trip",
+      "result": "AAH+/w=="
+    },
+    {
+      "area": "Origin-private files",
+      "name": "Truncate file",
+      "result": null
+    },
+    {
+      "area": "Origin-private files",
+      "name": "Shorter contents",
+      "result": "AQ=="
+    },
+    {
+      "area": "Origin-private files",
+      "name": "Root enumeration",
+      "result": [
+        "hello.bin"
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Upgrade with compound key path",
+      "result": 2
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Compound insertion 3",
+      "result": [
+        "Bob",
+        3
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Compound insertion 2",
+      "result": [
+        "Amy",
+        2
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Compound insertion 1",
+      "result": [
+        "Amy",
+        1
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Compound insertion 4",
+      "result": {
+        "error": "ConstraintError"
+      }
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Compound primary keys",
+      "result": [
+        [
+          "Amy",
+          1
+        ],
+        [
+          "Amy",
+          2
+        ],
+        [
+          "Bob",
+          3
+        ]
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Bounded getAll",
+      "result": [
+        {
+          "author": "Amy",
+          "id": 1,
+          "title": "A"
+        }
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Get key by compound index",
+      "result": [
+        "Bob",
+        3
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Index count",
+      "result": 2
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Unique reverse cursor first record",
+      "result": [
+        "Bob",
+        3
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Cursor offset",
+      "result": [
+        "Amy",
+        2
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Cursor update",
+      "result": [
+        "Amy",
+        1
+      ]
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Reject a changed cursor key",
+      "result": {
+        "error": "DataError"
+      }
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Updated secondary index",
+      "result": {
+        "author": "Amy",
+        "id": 1,
+        "title": "D"
+      }
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Read-only write denied",
+      "result": {
+        "error": "ReadOnlyError"
+      }
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Transaction store scope",
+      "result": {
+        "error": "NotFoundError"
+      }
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Delete key range",
+      "result": null
+    },
+    {
+      "area": "IndexedDB v2",
+      "name": "Check remaining keys",
+      "result": [
+        [
+          "Bob",
+          3
+        ]
+      ]
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Make directory",
+      "result": null
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Directory kind",
+      "result": "directory"
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Write a nested file",
+      "result": null
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Nested file size",
+      "result": 3
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Directory listing",
+      "result": {
+        "entry": "file"
+      }
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Nonempty directory removal denied",
+      "result": {
+        "error": "InvalidModificationError"
+      }
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Recursive removal",
+      "result": null
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Confirm removed directory",
+      "result": {
+        "error": "NotFoundError"
+      }
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Open sync access handle",
+      "result": 1
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Sparse write",
+      "result": 2
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Length after sparse write",
+      "result": 6
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Sparse zero fill",
+      "result": "AQAAAAID"
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Read at specific offset",
+      "result": "AAI="
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Truncate to two bytes",
+      "result": null
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Flush changes",
+      "result": null
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "File size after truncate",
+      "result": 2
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Close the file",
+      "result": null
+    },
+    {
+      "area": "Origin-private files v2",
+      "name": "Read contents after close",
+      "result": "AQA="
+    }
+  ],
+  "extra": [
+    {
+      "area": "clone",
+      "name": "cycles",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "diamond",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "primitives",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "sparse",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "utf16",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "numbers",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "bigint",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "regexp",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "date",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "invalid date",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "map cycle",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "set cycle",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "clamped",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "aliased views",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "array types",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "boxed",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "error cause",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "prototype",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "proto data",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "getters",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "getter throws",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "omit hidden",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "transfer",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "transfer unreachable",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "duplicate transfer",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "invalid transfer rollback",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "detached",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "file",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "blob",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "dom exception",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "clone error class",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "iterable transfer",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "resizable array buffer",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "float16",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "circular error",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "builtin prototype",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "reject Symbol()",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "reject ()=>1",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "reject new WeakMap()",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "reject new WeakSet()",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "reject new Proxy({},{})",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "reject Promise.resolve(0)",
+      "result": true
+    },
+    {
+      "area": "clone",
+      "name": "reject Object(Symbol())",
+      "result": true
+    }
+  ],
+  "imageProbe": [
+    {
+      "first": 9,
+      "height": 2,
+      "offset": 4,
+      "space": "undefined",
+      "width": 1
+    },
+    {
+      "first": 9,
+      "height": 2,
+      "offset": 4,
+      "space": "undefined",
+      "width": 1
+    }
+  ],
+  "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0",
+  "v4": [
+    {
+      "area": "MessageChannel",
+      "name": "transfer preserves port aliases",
+      "result": true
+    },
+    {
+      "area": "MessageChannel",
+      "name": "queued before transfer",
+      "result": true
+    },
+    {
+      "area": "MessageChannel",
+      "name": "port without transfer",
+      "result": true
+    },
+    {
+      "area": "MessageChannel",
+      "name": "port duplicate rollback",
+      "result": true
+    },
+    {
+      "area": "MessageChannel",
+      "name": "detached port rejection",
+      "result": true
+    },
+    {
+      "area": "MessageChannel",
+      "name": "message transfers port",
+      "result": true
+    },
+    {
+      "area": "MessageChannel",
+      "name": "message transfers bytes",
+      "result": true
+    },
+    {
+      "area": "MessageChannel",
+      "name": "port post snapshots data",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "open upgrade and completion order",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "cancelable request failure",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "uncanceled request abort",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "abort outstanding requests",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "cyclic structured request snapshot",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "upgrade waits for connection",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "version downgrade",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "delete database",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "keys and ranges",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "live cursor delete and advance",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "generated key and unique index",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "multiEntry reverse unique cursor",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "transaction ordering",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "upgrade abort rolls back",
+      "result": true
+    },
+    {
+      "area": "Web values",
+      "name": "image pixels and independent backing",
+      "result": true
+    },
+    {
+      "area": "Web values",
+      "name": "image offset and color space",
+      "result": false
+    },
+    {
+      "area": "Web values",
+      "name": "geometry values",
+      "result": true
+    },
+    {
+      "area": "Web values",
+      "name": "blob negative slice",
+      "result": true
+    },
+    {
+      "area": "Web values",
+      "name": "file bytes",
+      "result": true
+    },
+    {
+      "area": "Web values",
+      "name": "mixed transfer rollback",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "cursor update",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "readonly error",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "invalid key error",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "request event listeners",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "failed add leaves generator unchanged",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "indexed graph after mutation",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "database inventory",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "connection version change",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "compound index",
+      "result": true
+    },
+    {
+      "area": "IDB events",
+      "name": "persisting port prohibited",
+      "result": true
+    }
+  ],
+  "version": "Mozilla Firefox 153.5.1esr"
+}

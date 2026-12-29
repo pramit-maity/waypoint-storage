@@ -1,0 +1,821 @@
+[
+  {
+    "name": "Upgrade with compound key path",
+    "area": "IndexedDB v2",
+    "js": "return addStore()",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "upgrade": {
+            "version": 2,
+            "stores": [
+              {
+                "name": "books",
+                "key_path": [
+                  "author",
+                  "id"
+                ],
+                "indexes": [
+                  {
+                    "name": "title",
+                    "path": [
+                      "author",
+                      "title"
+                    ],
+                    "unique": true
+                  },
+                  {
+                    "name": "author",
+                    "path": "author"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": 2
+  },
+  {
+    "name": "Compound insertion 3",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').add({\"author\":\"Bob\",\"id\":3,\"title\":\"C\"}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "books",
+            "value": {
+              "author": "Bob",
+              "id": 3,
+              "title": "C"
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": [
+      "Bob",
+      3
+    ]
+  },
+  {
+    "name": "Compound insertion 2",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').add({\"author\":\"Amy\",\"id\":2,\"title\":\"B\"}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "books",
+            "value": {
+              "author": "Amy",
+              "id": 2,
+              "title": "B"
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": [
+      "Amy",
+      2
+    ]
+  },
+  {
+    "name": "Compound insertion 1",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').add({\"author\":\"Amy\",\"id\":1,\"title\":\"A\"}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "books",
+            "value": {
+              "author": "Amy",
+              "id": 1,
+              "title": "A"
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": [
+      "Amy",
+      1
+    ]
+  },
+  {
+    "name": "Compound insertion 4",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').add({\"author\":\"Amy\",\"id\":4,\"title\":\"A\"}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "books",
+            "value": {
+              "author": "Amy",
+              "id": 4,
+              "title": "A"
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "ConstraintError"
+    }
+  },
+  {
+    "name": "Compound primary keys",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').getAllKeys())",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "keys"
+          }
+        }
+      }
+    ],
+    "expected": [
+      [
+        "Amy",
+        1
+      ],
+      [
+        "Amy",
+        2
+      ],
+      [
+        "Bob",
+        3
+      ]
+    ]
+  },
+  {
+    "name": "Bounded getAll",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').getAll(undefined,1))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "values",
+            "limit": 1
+          }
+        }
+      }
+    ],
+    "expected": [
+      {
+        "author": "Amy",
+        "title": "A",
+        "id": 1
+      }
+    ]
+  },
+  {
+    "name": "Get key by compound index",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').index('title').getKey(['Bob','C']))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "first_key",
+            "index": "title",
+            "range": {
+              "lower": [
+                "Bob",
+                "C"
+              ],
+              "upper": [
+                "Bob",
+                "C"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expected": [
+      "Bob",
+      3
+    ]
+  },
+  {
+    "name": "Index count",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').index('author').count('Amy'))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "count",
+            "index": "author",
+            "range": {
+              "lower": "Amy",
+              "upper": "Amy"
+            }
+          }
+        }
+      }
+    ],
+    "expected": 2
+  },
+  {
+    "name": "Unique reverse cursor first record",
+    "area": "IndexedDB v2",
+    "js": "return (await idb(store('books').index('author').openCursor(null,'prevunique'))).primaryKey",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "first_key",
+            "index": "author",
+            "reverse": true,
+            "unique": true
+          }
+        }
+      }
+    ],
+    "expected": [
+      "Bob",
+      3
+    ]
+  },
+  {
+    "name": "Cursor offset",
+    "area": "IndexedDB v2",
+    "js": "return (await idb(store('books').getAllKeys()))[1]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "first_key",
+            "offset": 1
+          }
+        }
+      }
+    ],
+    "expected": [
+      "Amy",
+      2
+    ]
+  },
+  {
+    "name": "Cursor update",
+    "area": "IndexedDB v2",
+    "js": "return idb((await idb(store('books').openCursor())).update({author:'Amy',id:1,title:'D'}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "update": {
+            "store": "books",
+            "key": [
+              "Amy",
+              1
+            ],
+            "value": {
+              "author": "Amy",
+              "id": 1,
+              "title": "D"
+            }
+          }
+        }
+      }
+    ],
+    "expected": [
+      "Amy",
+      1
+    ]
+  },
+  {
+    "name": "Reject a changed cursor key",
+    "area": "IndexedDB v2",
+    "js": "return idb((await idb(store('books').openCursor())).update({author:'Amy',id:9,title:'D'}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "update": {
+            "store": "books",
+            "key": [
+              "Amy",
+              1
+            ],
+            "value": {
+              "author": "Amy",
+              "id": 9,
+              "title": "D"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "DataError"
+    }
+  },
+  {
+    "name": "Updated secondary index",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').index('title').get(['Amy','D']))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "first",
+            "index": "title",
+            "range": {
+              "lower": [
+                "Amy",
+                "D"
+              ],
+              "upper": [
+                "Amy",
+                "D"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "author": "Amy",
+      "id": 1,
+      "title": "D"
+    }
+  },
+  {
+    "name": "Read-only write denied",
+    "area": "IndexedDB v2",
+    "js": "return idb(state.database.transaction('books').objectStore('books').clear())",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "transaction": {
+            "stores": [
+              "books"
+            ],
+            "read_only": true,
+            "requests": [
+              {
+                "clear": {
+                  "store": "books"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "ReadOnlyError"
+    }
+  },
+  {
+    "name": "Transaction store scope",
+    "area": "IndexedDB v2",
+    "js": "return state.database.transaction('misc').objectStore('books')",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "transaction": {
+            "stores": [
+              "misc"
+            ],
+            "requests": [
+              {
+                "count": {
+                  "store": "books"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "NotFoundError"
+    }
+  },
+  {
+    "name": "Delete key range",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').delete(IDBKeyRange.bound(['Amy',0],['Amy',10])))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "delete_range": {
+            "store": "books",
+            "range": {
+              "lower": [
+                "Amy",
+                0
+              ],
+              "upper": [
+                "Amy",
+                10
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "name": "Check remaining keys",
+    "area": "IndexedDB v2",
+    "js": "return idb(store('books').getAllKeys())",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "query": {
+            "store": "books",
+            "select": "keys"
+          }
+        }
+      }
+    ],
+    "expected": [
+      [
+        "Bob",
+        3
+      ]
+    ]
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Make directory",
+    "js": "await (await root()).getDirectoryHandle('notes',{create:true})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "mkdir": {
+            "path": "notes"
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Directory kind",
+    "js": "return (await (await root()).getDirectoryHandle('notes')).kind",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "stat": "notes"
+        }
+      }
+    ],
+    "expected": "directory",
+    "pointer": "/kind"
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Write a nested file",
+    "js": "const d=await (await root()).getDirectoryHandle('notes');const w=await (await d.getFileHandle('entry',{create:true})).createWritable(); await w.write('abc');await w.close()",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "write": {
+            "path": "notes/entry",
+            "base64": "YWJj"
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Nested file size",
+    "js": "return (await (await (await (await root()).getDirectoryHandle('notes')).getFileHandle('entry')).getFile()).size",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "stat": "notes/entry"
+        }
+      }
+    ],
+    "expected": 3,
+    "pointer": "/size"
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Directory listing",
+    "js": "const a={};for await(const [name,h] of (await (await root()).getDirectoryHandle('notes')).entries())a[name]=h.kind;return a",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "entries": "notes"
+        }
+      }
+    ],
+    "expected": {
+      "entry": "file"
+    }
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Nonempty directory removal denied",
+    "js": "await (await root()).removeEntry('notes')",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "remove": {
+            "path": "notes"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "InvalidModificationError"
+    }
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Recursive removal",
+    "js": "await (await root()).removeEntry('notes',{recursive:true})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "remove": {
+            "path": "notes",
+            "recursive": true
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Confirm removed directory",
+    "js": "return (await root()).getDirectoryHandle('notes')",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "stat": "notes"
+        }
+      }
+    ],
+    "expected": {
+      "error": "NotFoundError"
+    }
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Open sync access handle",
+    "js": "await syncIO({action:'open'});return syncIO({action:'size'})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "open": {
+            "path": "hello.bin"
+          }
+        }
+      },
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": "size"
+          }
+        }
+      }
+    ],
+    "expected": 1
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Sparse write",
+    "js": "return syncIO({\"action\":\"write\",\"at\":4,\"bytes\":[2,3]})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": {
+              "write": {
+                "at": 4,
+                "base64": "AgM="
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expected": 2
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Length after sparse write",
+    "js": "return syncIO({\"action\":\"size\"})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": "size"
+          }
+        }
+      }
+    ],
+    "expected": 6
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Sparse zero fill",
+    "js": "return syncIO({\"action\":\"read\",\"at\":0,\"length\":10})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": {
+              "read": {
+                "at": 0,
+                "length": 10
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expected": "AQAAAAID"
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Read at specific offset",
+    "js": "return syncIO({\"action\":\"read\",\"at\":3,\"length\":2})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": {
+              "read": {
+                "at": 3,
+                "length": 2
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expected": "AAI="
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Truncate to two bytes",
+    "js": "return syncIO({\"action\":\"truncate\",\"size\":2})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": {
+              "truncate": 2
+            }
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Flush changes",
+    "js": "return syncIO({\"action\":\"flush\"})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": "flush"
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "File size after truncate",
+    "js": "return syncIO({\"action\":\"size\"})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": "size"
+          }
+        }
+      }
+    ],
+    "expected": 2
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Close the file",
+    "js": "return syncIO({\"action\":\"close\"})",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "access": {
+            "handle": 1,
+            "action": "close"
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files v2",
+    "name": "Read contents after close",
+    "js": "return read()",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "read": "hello.bin"
+        }
+      }
+    ],
+    "expected": "AQA="
+  }
+]

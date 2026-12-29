@@ -1,0 +1,2 @@
+{"url":"https://tea.example/cart","tab":1,"ops":[{"op":"local","action":{"set":["theme","night"]}},{"op":"session","action":{"set":["cart","tea"]}},{"op":"cookie_set","line":"lang=bn; Secure; Max-Age=86400; Path=/"},{"op":"worker","action":{"register":{"scope":"/","script":"/sw.js"}}},{"op":"cache","action":{"put":{"name":"v1","request":{"url":"/menu"},"response":{"body":"Tea INR 20"}}}}]}
+{"url":"https://tea.example/cart","tab":1,"ops":[{"op":"local","action":{"get":"theme"}},{"op":"session","action":{"get":"cart"}},{"op":"cookies","script":true}]}

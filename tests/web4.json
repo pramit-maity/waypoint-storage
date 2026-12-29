@@ -1,0 +1,192 @@
+[
+  {
+    "area": "MessageChannel",
+    "name": "transfer preserves port aliases",
+    "js": "const {port1:p,port2:q}=new MessageChannel();const x=structuredClone([p,p],{transfer:[p]});let wait=new Promise(ok=>x[0].onmessage=e=>ok(e.data));q.postMessage(17);return x[0]===x[1]&&x[0]!==p&&x[0] instanceof MessagePort&&await wait===17"
+  },
+  {
+    "area": "MessageChannel",
+    "name": "queued before transfer",
+    "js": "let {port1:p,port2:q}=new MessageChannel();q.postMessage('queued');let r=structuredClone(p,{transfer:[p]});return await new Promise(ok=>r.onmessage=e=>ok(e.data==='queued'))"
+  },
+  {
+    "area": "MessageChannel",
+    "name": "port without transfer",
+    "js": "let p=new MessageChannel().port1;try{structuredClone(p)}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "area": "MessageChannel",
+    "name": "port duplicate rollback",
+    "js": "let {port1:p,port2:q}=new MessageChannel();try{structuredClone(p,{transfer:[p,p]})}catch(e){let w=new Promise(ok=>p.onmessage=m=>ok(m.data));q.postMessage(4);return e.name==='DataCloneError'&&await w===4}return false"
+  },
+  {
+    "area": "MessageChannel",
+    "name": "detached port rejection",
+    "js": "let p=new MessageChannel().port1;structuredClone(p,{transfer:[p]});try{structuredClone(p,{transfer:[p]})}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "area": "MessageChannel",
+    "name": "message transfers port",
+    "js": "let a=new MessageChannel(),b=new MessageChannel();let wait=new Promise(ok=>a.port2.onmessage=e=>{e.ports[0].onmessage=f=>ok(f.data===5&&e.data===e.ports[0])});a.port1.postMessage(b.port1,[b.port1]);b.port2.postMessage(5);return await wait"
+  },
+  {
+    "area": "MessageChannel",
+    "name": "message transfers bytes",
+    "js": "let {port1:p,port2:q}=new MessageChannel(),b=new Uint8Array([9,5]);let w=new Promise(ok=>p.onmessage=e=>ok(e.data[1]===5));q.postMessage(b,{transfer:[b.buffer]});return b.byteLength===0&&await w"
+  },
+  {
+    "area": "MessageChannel",
+    "name": "port post snapshots data",
+    "js": "let a=new MessageChannel(),v={id:5};v.self=v;let w=new Promise(ok=>a.port2.onmessage=e=>ok(e.data.id===5&&e.data.self===e.data&&e.data!==v));a.port1.postMessage(v);v.id=6;return await w"
+  },
+  {
+    "area": "IDB events",
+    "name": "open upgrade and completion order",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet log=[];let q=indexedDB.open('case8',1);q.onupgradeneeded=e=>{log.push(e.oldVersion,e.newVersion);q.result.createObjectStore('x');q.transaction.oncomplete=()=>log.push('complete')};log.push('sync');let db=await req(q);log.push('success');db.close();return log.join(',')==='sync,0,1,complete,success'"
+  },
+  {
+    "area": "IDB events",
+    "name": "cancelable request failure",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case9',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),s=t.objectStore('s'),log=[];s.add(1,1);let bad=s.add(2,1);bad.onerror=e=>{log.push(bad.error.name);e.preventDefault()};t.onerror=e=>log.push(e.target===bad&&e.defaultPrevented);s.put(3,2);await finish(t);let v=await req(db.transaction('s').objectStore('s').getAll());db.close();return log.join(',')==='ConstraintError,true'&&v.join(',')==='1,3'"
+  },
+  {
+    "area": "IDB events",
+    "name": "uncanceled request abort",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case10',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),s=t.objectStore('s');s.add(1,1);s.add(2,1);let fail=await new Promise(ok=>t.onabort=()=>ok(t.error.name));let n=await req(db.transaction('s').objectStore('s').count());db.close();return fail==='ConstraintError'&&n===0"
+  },
+  {
+    "area": "IDB events",
+    "name": "abort outstanding requests",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case11',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),s=t.objectStore('s'),r=s.put(2,1),log=[];r.onerror=()=>log.push(r.error.name);let wait=new Promise(ok=>t.onabort=()=>ok(true));t.abort();await wait;let n=await req(db.transaction('s').objectStore('s').count());db.close();return log[0]==='AbortError'&&n===0"
+  },
+  {
+    "area": "IDB events",
+    "name": "cyclic structured request snapshot",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case12',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),s=t.objectStore('s'),a={n:1n};a.self=a;let p=req(s.put(a,'a'));a.n=9n;await p;let x=await req(s.get('a'));db.close();return x.n===1n&&x.self===x"
+  },
+  {
+    "area": "IDB events",
+    "name": "upgrade waits for connection",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case13',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let log=[];db.onversionchange=e=>log.push('notify'+e.newVersion);let op=indexedDB.open('case13',2);op.onblocked=()=>{log.push('blocked');db.close()};op.onupgradeneeded=()=>log.push('upgrade');let db2=await req(op);db2.close();return log.join(',')==='notify2,blocked,upgrade'"
+  },
+  {
+    "area": "IDB events",
+    "name": "version downgrade",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet db=await req(indexedDB.open('case14',4));db.close();try{await req(indexedDB.open('case14',3))}catch(e){return e.name==='VersionError'}return false"
+  },
+  {
+    "area": "IDB events",
+    "name": "delete database",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case15',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);db.close();await req(indexedDB.deleteDatabase('case15'));let fresh=await req(indexedDB.open('case15'));let ok=fresh.objectStoreNames.length===0;fresh.close();return ok"
+  },
+  {
+    "area": "IDB events",
+    "name": "keys and ranges",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet r=IDBKeyRange.bound(1,4,true,false);return !r.includes(1)&&r.includes(4)&&indexedDB.cmp(new Date(0),'a')===-1&&indexedDB.cmp([1],[1,0])===-1"
+  },
+  {
+    "area": "IDB events",
+    "name": "live cursor delete and advance",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case17',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),s=t.objectStore('s');for(let i=1;i<=5;i++)s.put(i,i);let keys=[];let q=s.openCursor(IDBKeyRange.lowerBound(2));q.onsuccess=()=>{let cur=q.result;if(!cur)return;keys.push(cur.key);if(cur.key===2){cur.delete();cur.advance(2)}else cur.continue()};await finish(t);let v=await req(db.transaction('s').objectStore('s').getAllKeys());db.close();return keys.join(',')==='2,4,5'&&v.join(',')==='1,3,4,5'"
+  },
+  {
+    "area": "IDB events",
+    "name": "generated key and unique index",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet q=indexedDB.open('case18',1);q.onupgradeneeded=()=>q.result.createObjectStore('s',{autoIncrement:true,keyPath:'id'}).createIndex('tag','tag',{unique:true});let db=await req(q);let t=db.transaction('s','readwrite'),s=t.objectStore('s');s.add({tag:'one'});s.add({tag:'two'});await finish(t);let v=await req(db.transaction('s').objectStore('s').index('tag').get('two'));db.close();return v.id===2&&v.tag==='two'"
+  },
+  {
+    "area": "IDB events",
+    "name": "multiEntry reverse unique cursor",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet q=indexedDB.open('case19');q.onupgradeneeded=()=>q.result.createObjectStore('s').createIndex('tag','tags',{multiEntry:true});let db=await req(q);let t=db.transaction('s','readwrite'),s=t.objectStore('s');s.put({tags:['B','A','B']},1);s.put({tags:['C','B']},2);let log=[];let cur=s.index('tag').openKeyCursor(null,'prevunique');cur.onsuccess=()=>{let x=cur.result;if(x){log.push(x.key);x.continue()}};await finish(t);db.close();return log.join('')==='CBA'"
+  },
+  {
+    "area": "IDB events",
+    "name": "transaction ordering",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case20',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let w=db.transaction('s','readwrite');w.objectStore('s').put(23,1);let r=db.transaction('s');let v=await req(r.objectStore('s').get(1));db.close();return v===23"
+  },
+  {
+    "area": "IDB events",
+    "name": "upgrade abort rolls back",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=e=>ok(q.result);q.onerror=e=>no(q.error)});\nconst finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});\nlet create=indexedDB.open('case21',1);create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);db.close();let q=indexedDB.open('case21',2);q.onupgradeneeded=()=>{q.result.createObjectStore('extra');q.transaction.abort()};try{await req(q);return false}catch(e){if(e.name!=='AbortError')return false}let old=await req(indexedDB.open('case21'));old.close();return old.version===1&&old.objectStoreNames.length===1"
+  },
+  {
+    "area": "Web values",
+    "name": "image pixels and independent backing",
+    "js": "let x=new ImageData(2,1);x.data[3]=240;let y=structuredClone(x);x.data.fill(42);return y instanceof ImageData&&y.width===2&&y.height===1&&y.data[3]===240&&y.data!==x.data"
+  },
+  {
+    "area": "Web values",
+    "name": "image offset and color space",
+    "js": "let pixels=new Uint8ClampedArray(new ArrayBuffer(20),4,8);pixels[0]=9;let a=new ImageData(pixels,1,2,{colorSpace:'display-p3'});let b=structuredClone(a);return b.data[0]===9&&b.height===2&&b.width===1&&b.colorSpace==='display-p3'"
+  },
+  {
+    "area": "Web values",
+    "name": "geometry values",
+    "js": "let p=new DOMPoint(1,-2,3);p.y=-5;let r=new DOMRect(1,3,-8,9);let [q,s]=structuredClone([p,r]);return q.x===1&&q.y===-5&&q.z===3&&q.w===1&&q instanceof DOMPoint&&s.width===-8&&s.height===9&&s instanceof DOMRect"
+  },
+  {
+    "area": "Web values",
+    "name": "blob negative slice",
+    "js": "let b=new Blob(['abcdef']);let c=structuredClone(b.slice(-4,-1,'TEXT/PLAIN'));return c.size===3&&c.type==='text/plain'&&await c.text()==='cde'"
+  },
+  {
+    "area": "Web values",
+    "name": "file bytes",
+    "js": "let a=new File([new Uint8Array([0,255,1])],'x');let b=structuredClone(a);let v=await b.bytes();return v[1]===255&&v.length===3&&v instanceof Uint8Array"
+  },
+  {
+    "area": "Web values",
+    "name": "mixed transfer rollback",
+    "js": "let {port1:p,port2:q}=new MessageChannel();let b=new ArrayBuffer(9);try{structuredClone({p,b,fn:()=>1},{transfer:[p,b]})}catch(e){let w=new Promise(ok=>p.onmessage=m=>ok(m.data));q.postMessage(true);return b.byteLength===9&&e.name==='DataCloneError'&&await w}return false"
+  },
+  {
+    "area": "IDB events",
+    "name": "cursor update",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let create=indexedDB.open('additional28');create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),s=t.objectStore('s');s.put({id:1},5);let q=s.openCursor();q.onsuccess=()=>{let x=q.result;if(x){x.update({id:3});x.continue()}};await finish(t);let v=await req(db.transaction('s').objectStore('s').get(5));db.close();return v.id===3"
+  },
+  {
+    "area": "IDB events",
+    "name": "readonly error",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let create=indexedDB.open('additional29');create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let s=db.transaction('s').objectStore('s');try{s.put(2,1)}catch(e){db.close();return e.name==='ReadOnlyError'&&e instanceof DOMException}return false"
+  },
+  {
+    "area": "IDB events",
+    "name": "invalid key error",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let create=indexedDB.open('additional30');create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let s=db.transaction('s').objectStore('s');try{s.get(NaN)}catch(e){db.close();return e.name==='DataError'}return false"
+  },
+  {
+    "area": "IDB events",
+    "name": "request event listeners",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let create=indexedDB.open('additional31');create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),q=t.objectStore('s').put(11,2);let log=[];const f=()=>log.push('remove');q.addEventListener('success',f);q.removeEventListener('success',f);q.addEventListener('success',e=>log.push(e.target.result));await finish(t);db.close();return log.join(',')==='2'"
+  },
+  {
+    "area": "IDB events",
+    "name": "failed add leaves generator unchanged",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let create=indexedDB.open('additional32');create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let q=indexedDB.open('autotest');q.onupgradeneeded=()=>q.result.createObjectStore('a',{autoIncrement:true}).createIndex('u','name',{unique:true});let d=await req(q);let t=d.transaction('a','readwrite'),s=t.objectStore('a');s.add({name:'first'});s.add({name:'first'}).onerror=e=>e.preventDefault();let v=await req(s.add({name:'next'}));d.close();db.close();return v===2"
+  },
+  {
+    "area": "IDB events",
+    "name": "indexed graph after mutation",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let create=indexedDB.open('additional33');create.onupgradeneeded=()=>create.result.createObjectStore('s');let db=await req(create);let t=db.transaction('s','readwrite'),s=t.objectStore('s');let a={n:9};a.self=a;let p=s.put(a,['name',2]);a.n=0;await finish(t);let r=await req(db.transaction('s').objectStore('s').get(['name',2]));db.close();return r.n===9&&r===r.self"
+  },
+  {
+    "area": "IDB events",
+    "name": "database inventory",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let db=await req(indexedDB.open('inventory',7));db.close();let v=await indexedDB.databases();return v.some(x=>x.name==='inventory'&&x.version===7)"
+  },
+  {
+    "area": "IDB events",
+    "name": "connection version change",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let a=await req(indexedDB.open('notify',1));let b=await req(indexedDB.open('notify',1));const list=[];a.onversionchange=e=>{list.push(e.oldVersion);a.close()};b.onversionchange=e=>{list.push(e.newVersion);b.close()};let d=await req(indexedDB.open('notify',3));d.close();return list.sort().join(',')==='1,3'"
+  },
+  {
+    "area": "IDB events",
+    "name": "compound index",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let q=indexedDB.open('compound');q.onupgradeneeded=()=>q.result.createObjectStore('s',{keyPath:['a','b']}).createIndex('pair',['b','a']);let db=await req(q);let t=db.transaction('s','readwrite');t.objectStore('s').put({a:'X',b:1});await finish(t);let r=await req(db.transaction('s').objectStore('s').index('pair').getKey([1,'X']));db.close();return r[0]==='X'&&r[1]===1"
+  },
+  {
+    "area": "IDB events",
+    "name": "persisting port prohibited",
+    "js": "const req=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});const finish=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok(true);t.onabort=()=>no(t.error)});let q=indexedDB.open('port');q.onupgradeneeded=()=>q.result.createObjectStore('s');let db=await req(q);let s=db.transaction('s','readwrite').objectStore('s');try{s.add(new MessageChannel().port1,1)}catch(e){db.close();return e.name==='DataCloneError'}return false"
+  }
+]

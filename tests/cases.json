@@ -1,0 +1,1803 @@
+[
+  {
+    "area": "localStorage",
+    "name": "Starts empty",
+    "js": "return localStorage.length",
+    "ops": [
+      {
+        "op": "local",
+        "action": "length"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "area": "localStorage",
+    "name": "Missing entry",
+    "js": "return localStorage.getItem(\"absent\")",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "get": "absent"
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "localStorage",
+    "name": "Exact Unicode",
+    "js": "localStorage.setItem('tea','চা 🍵');return localStorage.getItem('tea')",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "set": [
+            "tea",
+            "চা 🍵"
+          ]
+        }
+      },
+      {
+        "op": "local",
+        "action": {
+          "get": "tea"
+        }
+      }
+    ],
+    "expected": "চা 🍵"
+  },
+  {
+    "area": "localStorage",
+    "name": "One key by position",
+    "js": "return localStorage.key(0)",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "key": 0
+        }
+      }
+    ],
+    "expected": "tea"
+  },
+  {
+    "area": "localStorage",
+    "name": "Overwrite preserves length",
+    "js": "localStorage.setItem('tea','20');return localStorage.length",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "set": [
+            "tea",
+            "20"
+          ]
+        }
+      },
+      {
+        "op": "local",
+        "action": "length"
+      }
+    ],
+    "expected": 1
+  },
+  {
+    "area": "localStorage",
+    "name": "Overwritten value",
+    "js": "return localStorage.getItem('tea')",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "get": "tea"
+        }
+      }
+    ],
+    "expected": "20"
+  },
+  {
+    "area": "localStorage",
+    "name": "Empty key and value",
+    "js": "localStorage.setItem('','');return localStorage.getItem('')",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "set": [
+            "",
+            ""
+          ]
+        }
+      },
+      {
+        "op": "local",
+        "action": {
+          "get": ""
+        }
+      }
+    ],
+    "expected": ""
+  },
+  {
+    "area": "localStorage",
+    "name": "Prototype property as key",
+    "js": "localStorage.setItem('__proto__','safe');return localStorage.getItem('__proto__')",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "set": [
+            "__proto__",
+            "safe"
+          ]
+        }
+      },
+      {
+        "op": "local",
+        "action": {
+          "get": "__proto__"
+        }
+      }
+    ],
+    "expected": "safe"
+  },
+  {
+    "area": "localStorage",
+    "name": "Case-sensitive names",
+    "js": "return localStorage.getItem('Tea')",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "get": "Tea"
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "localStorage",
+    "name": "Missing removal is a no-op",
+    "js": "localStorage.removeItem('missing');return localStorage.length",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "remove": "missing"
+        }
+      },
+      {
+        "op": "local",
+        "action": "length"
+      }
+    ],
+    "expected": 3
+  },
+  {
+    "area": "localStorage",
+    "name": "Remove an existing key",
+    "js": "localStorage.removeItem('tea');return localStorage.getItem('tea')",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "remove": "tea"
+        }
+      },
+      {
+        "op": "local",
+        "action": {
+          "get": "tea"
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "localStorage",
+    "name": "Out-of-range key",
+    "js": "return localStorage.key(9)",
+    "ops": [
+      {
+        "op": "local",
+        "action": {
+          "key": 9
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "localStorage",
+    "name": "Clear all keys",
+    "js": "localStorage.clear();return localStorage.length",
+    "ops": [
+      {
+        "op": "local",
+        "action": "clear"
+      },
+      {
+        "op": "local",
+        "action": "length"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Starts empty",
+    "js": "return sessionStorage.length",
+    "ops": [
+      {
+        "op": "session",
+        "action": "length"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Missing entry",
+    "js": "return sessionStorage.getItem(\"absent\")",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "get": "absent"
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Exact Unicode",
+    "js": "sessionStorage.setItem('tea','চা 🍵');return sessionStorage.getItem('tea')",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "set": [
+            "tea",
+            "চা 🍵"
+          ]
+        }
+      },
+      {
+        "op": "session",
+        "action": {
+          "get": "tea"
+        }
+      }
+    ],
+    "expected": "চা 🍵"
+  },
+  {
+    "area": "sessionStorage",
+    "name": "One key by position",
+    "js": "return sessionStorage.key(0)",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "key": 0
+        }
+      }
+    ],
+    "expected": "tea"
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Overwrite preserves length",
+    "js": "sessionStorage.setItem('tea','20');return sessionStorage.length",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "set": [
+            "tea",
+            "20"
+          ]
+        }
+      },
+      {
+        "op": "session",
+        "action": "length"
+      }
+    ],
+    "expected": 1
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Overwritten value",
+    "js": "return sessionStorage.getItem('tea')",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "get": "tea"
+        }
+      }
+    ],
+    "expected": "20"
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Empty key and value",
+    "js": "sessionStorage.setItem('','');return sessionStorage.getItem('')",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "set": [
+            "",
+            ""
+          ]
+        }
+      },
+      {
+        "op": "session",
+        "action": {
+          "get": ""
+        }
+      }
+    ],
+    "expected": ""
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Prototype property as key",
+    "js": "sessionStorage.setItem('__proto__','safe');return sessionStorage.getItem('__proto__')",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "set": [
+            "__proto__",
+            "safe"
+          ]
+        }
+      },
+      {
+        "op": "session",
+        "action": {
+          "get": "__proto__"
+        }
+      }
+    ],
+    "expected": "safe"
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Case-sensitive names",
+    "js": "return sessionStorage.getItem('Tea')",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "get": "Tea"
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Missing removal is a no-op",
+    "js": "sessionStorage.removeItem('missing');return sessionStorage.length",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "remove": "missing"
+        }
+      },
+      {
+        "op": "session",
+        "action": "length"
+      }
+    ],
+    "expected": 3
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Remove an existing key",
+    "js": "sessionStorage.removeItem('tea');return sessionStorage.getItem('tea')",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "remove": "tea"
+        }
+      },
+      {
+        "op": "session",
+        "action": {
+          "get": "tea"
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Out-of-range key",
+    "js": "return sessionStorage.key(9)",
+    "ops": [
+      {
+        "op": "session",
+        "action": {
+          "key": 9
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "sessionStorage",
+    "name": "Clear all keys",
+    "js": "sessionStorage.clear();return sessionStorage.length",
+    "ops": [
+      {
+        "op": "session",
+        "action": "clear"
+      },
+      {
+        "op": "session",
+        "action": "length"
+      }
+    ],
+    "expected": 0
+  },
+  {
+    "area": "Cookies",
+    "name": "Host-only cookie",
+    "js": "document.cookie=\"lang=en; Path=/\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "lang=en; Path=/",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": "lang=en"
+  },
+  {
+    "area": "Cookies",
+    "name": "Unrelated domain rejected",
+    "js": "document.cookie=\"bad=1; Domain=example.org\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "bad=1; Domain=example.org",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": "lang=en"
+  },
+  {
+    "area": "Cookies",
+    "name": "HttpOnly via script rejected",
+    "js": "document.cookie=\"secret=hidden; HttpOnly\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "secret=hidden; HttpOnly",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": "lang=en"
+  },
+  {
+    "area": "Cookies",
+    "name": "Other path hidden",
+    "js": "document.cookie=\"private=yes; Path=/cart\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "private=yes; Path=/cart",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": "lang=en"
+  },
+  {
+    "area": "Cookies",
+    "name": "SameSite None needs Secure",
+    "js": "document.cookie=\"bad=1; SameSite=None\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "bad=1; SameSite=None",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": "lang=en"
+  },
+  {
+    "area": "Cookies",
+    "name": "Replace value",
+    "js": "document.cookie=\"lang=bn; SameSite=Lax; Path=/\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "lang=bn; SameSite=Lax; Path=/",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": "lang=bn"
+  },
+  {
+    "area": "Cookies",
+    "name": "Delete by Max-Age",
+    "js": "document.cookie=\"lang=; Max-Age=0; Path=/\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "lang=; Max-Age=0; Path=/",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": ""
+  },
+  {
+    "area": "Cookies",
+    "name": "Expires in the past",
+    "js": "document.cookie=\"old=1; Expires=Wed, 21 Oct 2015 07:28:00 GMT\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "old=1; Expires=Wed, 21 Oct 2015 07:28:00 GMT",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": ""
+  },
+  {
+    "area": "Cookies",
+    "name": "Max-Age overrides Expires",
+    "js": "document.cookie=\"fresh=1; Expires=Wed, 21 Oct 2015 07:28:00 GMT; Max-Age=600\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "fresh=1; Expires=Wed, 21 Oct 2015 07:28:00 GMT; Max-Age=600",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": "fresh=1"
+  },
+  {
+    "area": "Cookies",
+    "name": "Negative lifetime",
+    "js": "document.cookie=\"fresh=no; Max-Age=-1\";return document.cookie",
+    "ops": [
+      {
+        "op": "cookie_set",
+        "line": "fresh=no; Max-Age=-1",
+        "script": true
+      },
+      {
+        "op": "cookies",
+        "script": true
+      }
+    ],
+    "expected": ""
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Create versioned stores",
+    "js": "state.database=await dbOpen(1);return state.database.version",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "upgrade": {
+            "version": 1,
+            "stores": [
+              {
+                "name": "orders",
+                "key_path": "id",
+                "auto": true,
+                "indexes": [
+                  {
+                    "name": "user",
+                    "path": "name",
+                    "unique": true
+                  },
+                  {
+                    "name": "tags",
+                    "path": "tags",
+                    "multi": true
+                  }
+                ]
+              },
+              {
+                "name": "misc"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": 1
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Initial inline key",
+    "js": "return idb(store().add({\"name\":\"Amy\",\"tags\":[\"a\",\"a\",\"c\"]}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "Amy",
+              "tags": [
+                "a",
+                "a",
+                "c"
+              ]
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": 1
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Next generated key",
+    "js": "return idb(store().add({\"name\":\"Bo\",\"tags\":[\"b\",\"a\"]}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "Bo",
+              "tags": [
+                "b",
+                "a"
+              ]
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": 2
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Unique index rejects duplicate",
+    "js": "return idb(store().add({\"name\":\"Bo\"}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "Bo"
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "ConstraintError"
+    }
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Failed write preserves generator",
+    "js": "return idb(store().add({\"name\":\"Cal\"}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "Cal"
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": 3
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Explicit high key",
+    "js": "return idb(store().add({\"name\":\"Di\",\"id\":10}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "Di",
+              "id": 10
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": 10
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Generator advances after high key",
+    "js": "return idb(store().add({\"name\":\"Ed\"}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "Ed"
+            },
+            "add_only": true
+          }
+        }
+      }
+    ],
+    "expected": 11
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Primary key lookup",
+    "js": "return idb(store().get(1))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "get": {
+            "store": "orders",
+            "key": 1
+          }
+        }
+      }
+    ],
+    "expected": {
+      "name": "Amy",
+      "tags": [
+        "a",
+        "a",
+        "c"
+      ],
+      "id": 1
+    }
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Missing primary key",
+    "js": "return idb(store().get(44))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "get": {
+            "store": "orders",
+            "key": 44
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Count successful writes",
+    "js": "return idb(store().count())",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "count": {
+            "store": "orders"
+          }
+        }
+      }
+    ],
+    "expected": 5
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Unique index lookup",
+    "js": "return idb(store().index('user').getKey('Cal'))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "orders",
+            "index": "user",
+            "range": {
+              "lower": "Cal",
+              "upper": "Cal"
+            }
+          }
+        }
+      }
+    ],
+    "expected": 3,
+    "pointer": "/0/primary"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Multientry de-duplication",
+    "js": "return (await idb(store().index('tags').getAllKeys('a')))[1]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "orders",
+            "index": "tags",
+            "range": {
+              "lower": "a",
+              "upper": "a"
+            }
+          }
+        }
+      }
+    ],
+    "expected": 2,
+    "pointer": "/1/primary"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Open range start",
+    "js": "return (await idb(store().getAllKeys(IDBKeyRange.bound(2,10,true,false))))[0]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "orders",
+            "range": {
+              "lower": 2,
+              "upper": 10,
+              "lower_open": true
+            }
+          }
+        }
+      }
+    ],
+    "expected": 3,
+    "pointer": "/0/key"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Reverse cursor",
+    "js": "return (await idb(store().openCursor(null,'prev'))).key",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "orders",
+            "reverse": true
+          }
+        }
+      }
+    ],
+    "expected": 11,
+    "pointer": "/0/key"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Empty open range rejected",
+    "js": "return IDBKeyRange.bound(1,1,true,false)",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "orders",
+            "range": {
+              "lower": 1,
+              "upper": 1,
+              "lower_open": true
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "DataError"
+    }
+  },
+  {
+    "area": "IndexedDB",
+    "name": "External key rejected on inline store",
+    "js": "return idb(store().put({name:'x'},22))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "x"
+            },
+            "key": 22
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "DataError"
+    }
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Delete an order",
+    "js": "return idb(store().delete(1))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "delete": {
+            "store": "orders",
+            "key": 1
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Count after deletion",
+    "js": "return idb(store().count())",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "count": {
+            "store": "orders"
+          }
+        }
+      }
+    ],
+    "expected": 4
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Clear records",
+    "js": "return idb(store().clear())",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "clear": {
+            "store": "orders"
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Clear preserves generator",
+    "js": "return idb(store().add({name:'Amy'}))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "orders",
+            "value": {
+              "name": "Amy"
+            }
+          }
+        }
+      }
+    ],
+    "expected": 12
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Read array key",
+    "js": "await idb(store('misc').put('array',['a',2]));return idb(store('misc').get(['a',2]))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "misc",
+            "key": [
+              "a",
+              2
+            ],
+            "value": "array"
+          }
+        }
+      },
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "get": {
+            "store": "misc",
+            "key": [
+              "a",
+              2
+            ]
+          }
+        }
+      }
+    ],
+    "expected": "array"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Read number key",
+    "js": "await idb(store('misc').put('number',2));return idb(store('misc').get(2))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "misc",
+            "key": 2,
+            "value": "number"
+          }
+        }
+      },
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "get": {
+            "store": "misc",
+            "key": 2
+          }
+        }
+      }
+    ],
+    "expected": "number"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Read date key",
+    "js": "await idb(store('misc').put('date',new Date(2345)));return idb(store('misc').get(new Date(2345)))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "misc",
+            "key": {
+              "$date": 2345
+            },
+            "value": "date"
+          }
+        }
+      },
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "get": {
+            "store": "misc",
+            "key": {
+              "$date": 2345
+            }
+          }
+        }
+      }
+    ],
+    "expected": "date"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Read binary key",
+    "js": "await idb(store('misc').put('binary',new Uint8Array([1,2])));return idb(store('misc').get(new Uint8Array([1,2])))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "misc",
+            "key": {
+              "$binary": "AQI="
+            },
+            "value": "binary"
+          }
+        }
+      },
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "get": {
+            "store": "misc",
+            "key": {
+              "$binary": "AQI="
+            }
+          }
+        }
+      }
+    ],
+    "expected": "binary"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Read text key",
+    "js": "await idb(store('misc').put('text','k'));return idb(store('misc').get('k'))",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "put": {
+            "store": "misc",
+            "key": "k",
+            "value": "text"
+          }
+        }
+      },
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "get": {
+            "store": "misc",
+            "key": "k"
+          }
+        }
+      }
+    ],
+    "expected": "text"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Key order 1",
+    "js": "return (await idb(store(\"misc\").getAll()))[0]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "misc"
+          }
+        }
+      }
+    ],
+    "expected": "number",
+    "pointer": "/0/value"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Key order 2",
+    "js": "return (await idb(store(\"misc\").getAll()))[1]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "misc"
+          }
+        }
+      }
+    ],
+    "expected": "date",
+    "pointer": "/1/value"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Key order 3",
+    "js": "return (await idb(store(\"misc\").getAll()))[2]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "misc"
+          }
+        }
+      }
+    ],
+    "expected": "text",
+    "pointer": "/2/value"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Key order 4",
+    "js": "return (await idb(store(\"misc\").getAll()))[3]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "misc"
+          }
+        }
+      }
+    ],
+    "expected": "binary",
+    "pointer": "/3/value"
+  },
+  {
+    "area": "IndexedDB",
+    "name": "Key order 5",
+    "js": "return (await idb(store(\"misc\").getAll()))[4]",
+    "ops": [
+      {
+        "op": "db",
+        "name": "shop",
+        "action": {
+          "scan": {
+            "store": "misc"
+          }
+        }
+      }
+    ],
+    "expected": "array",
+    "pointer": "/4/value"
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Missing cache",
+    "js": "return caches.has('items')",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "has": "items"
+        }
+      }
+    ],
+    "expected": false
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Open named cache",
+    "js": "state.c=await caches.open('items')",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "open": "items"
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Known cache name",
+    "js": "return caches.keys()",
+    "ops": [
+      {
+        "op": "cache",
+        "action": "names"
+      }
+    ],
+    "expected": [
+      "items"
+    ]
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Put GET with Vary",
+    "js": "await state.c.put(new Request('/tea?q=1#fragment',{headers:{'Accept-Language':'en'}}),new Response('Tea',{headers:{Vary:'Accept-Language'}}))",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "put": {
+            "name": "items",
+            "request": {
+              "url": "/tea?q=1#fragment",
+              "headers": {
+                "Accept-Language": "en"
+              }
+            },
+            "response": {
+              "headers": {
+                "Vary": "Accept-Language"
+              },
+              "body": "Tea"
+            }
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Vary mismatched",
+    "js": "return state.c.match('/tea?q=1')",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "match": {
+            "name": "items",
+            "request": {
+              "url": "/tea?q=1"
+            },
+            "options": {}
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Fragment ignored",
+    "js": "return (await state.c.match(new Request('/tea?q=1#other',{headers:{'accept-language':'en'}}))).text()",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "match": {
+            "name": "items",
+            "request": {
+              "url": "/tea?q=1#other",
+              "headers": {
+                "Accept-Language": "en"
+              }
+            },
+            "options": {}
+          }
+        }
+      }
+    ],
+    "expected": "Tea",
+    "pointer": "/body"
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Query required",
+    "js": "return state.c.match('/tea?q=2',{ignoreVary:true})",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "match": {
+            "name": "items",
+            "request": {
+              "url": "/tea?q=2"
+            },
+            "options": {
+              "ignore_vary": true
+            }
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Ignore query and Vary",
+    "js": "return (await state.c.match('/tea?q=2',{ignoreSearch:true,ignoreVary:true})).text()",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "match": {
+            "name": "items",
+            "request": {
+              "url": "/tea?q=2"
+            },
+            "options": {
+              "ignore_vary": true,
+              "ignore_search": true
+            }
+          }
+        }
+      }
+    ],
+    "expected": "Tea",
+    "pointer": "/body"
+  },
+  {
+    "area": "Cache Storage",
+    "name": "POST has no default match",
+    "js": "return state.c.match(new Request('/tea?q=1',{method:'POST'}),{ignoreVary:true})",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "match": {
+            "name": "items",
+            "request": {
+              "url": "/tea?q=1",
+              "method": "POST"
+            },
+            "options": {
+              "ignore_vary": true
+            }
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Ignore method",
+    "js": "return (await state.c.match(new Request('/tea?q=1',{method:'POST'}),{ignoreMethod:true,ignoreVary:true})).text()",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "match": {
+            "name": "items",
+            "request": {
+              "url": "/tea?q=1",
+              "method": "POST"
+            },
+            "options": {
+              "ignore_vary": true,
+              "ignore_method": true
+            }
+          }
+        }
+      }
+    ],
+    "expected": "Tea",
+    "pointer": "/body"
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Partial response rejected",
+    "js": "return state.c.put('/bad',new Response('x',{status:206}))",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "put": {
+            "name": "items",
+            "request": {
+              "url": "/bad"
+            },
+            "response": {
+              "status": 206,
+              "body": "x"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "TypeError"
+    }
+  },
+  {
+    "area": "Cache Storage",
+    "name": "POST rejected",
+    "js": "return state.c.put(new Request('/bad',{method:'POST'}),new Response('x'))",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "put": {
+            "name": "items",
+            "request": {
+              "url": "/bad",
+              "method": "POST"
+            },
+            "response": {
+              "body": "x"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "TypeError"
+    }
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Wildcard Vary rejected",
+    "js": "return state.c.put('/bad',new Response('x',{headers:{Vary:'*'}}))",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "put": {
+            "name": "items",
+            "request": {
+              "url": "/bad"
+            },
+            "response": {
+              "headers": {
+                "Vary": "*"
+              },
+              "body": "x"
+            }
+          }
+        }
+      }
+    ],
+    "expected": {
+      "error": "TypeError"
+    }
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Store 404 response",
+    "js": "await state.c.put('/missing',new Response('no',{status:404}))",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "put": {
+            "name": "items",
+            "request": {
+              "url": "/missing"
+            },
+            "response": {
+              "status": 404,
+              "body": "no"
+            }
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Search across caches",
+    "js": "return (await caches.match('/missing')).status",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "match": {
+            "request": {
+              "url": "/missing"
+            }
+          }
+        }
+      }
+    ],
+    "expected": 404,
+    "pointer": "/status"
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Delete existing response",
+    "js": "return state.c.delete('/missing')",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "remove": {
+            "name": "items",
+            "request": {
+              "url": "/missing"
+            }
+          }
+        }
+      }
+    ],
+    "expected": true
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Delete absent response",
+    "js": "return state.c.delete('/missing')",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "remove": {
+            "name": "items",
+            "request": {
+              "url": "/missing"
+            }
+          }
+        }
+      }
+    ],
+    "expected": false
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Delete cache",
+    "js": "return caches.delete('items')",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "delete": "items"
+        }
+      }
+    ],
+    "expected": true
+  },
+  {
+    "area": "Cache Storage",
+    "name": "Removed cache stays absent",
+    "js": "return caches.has('items')",
+    "ops": [
+      {
+        "op": "cache",
+        "action": {
+          "has": "items"
+        }
+      }
+    ],
+    "expected": false
+  },
+  {
+    "area": "Origin-private files",
+    "name": "Absent file",
+    "js": "return read()",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "read": "hello.bin"
+        }
+      }
+    ],
+    "expected": {
+      "error": "NotFoundError"
+    }
+  },
+  {
+    "area": "Origin-private files",
+    "name": "Write bytes",
+    "js": "await write('AAH+/w==')",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "write": {
+            "path": "hello.bin",
+            "base64": "AAH+/w=="
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files",
+    "name": "Binary round trip",
+    "js": "return read()",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "read": "hello.bin"
+        }
+      }
+    ],
+    "expected": "AAH+/w=="
+  },
+  {
+    "area": "Origin-private files",
+    "name": "Truncate file",
+    "js": "await write('AQ==')",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "write": {
+            "path": "hello.bin",
+            "base64": "AQ=="
+          }
+        }
+      }
+    ],
+    "expected": null
+  },
+  {
+    "area": "Origin-private files",
+    "name": "Shorter contents",
+    "js": "return read()",
+    "ops": [
+      {
+        "op": "file",
+        "action": {
+          "read": "hello.bin"
+        }
+      }
+    ],
+    "expected": "AQ=="
+  },
+  {
+    "area": "Origin-private files",
+    "name": "Root enumeration",
+    "js": "let out=[]; for await (const name of (await navigator.storage.getDirectory()).keys()) out.push(name); return out",
+    "ops": [
+      {
+        "op": "file",
+        "action": "list"
+      }
+    ],
+    "expected": [
+      "hello.bin"
+    ]
+  }
+]

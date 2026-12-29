@@ -1,0 +1,217 @@
+[
+  {
+    "name": "cycles",
+    "area": "clone",
+    "js": "let x={};x.self=x;let y=structuredClone(x);return y!==x&&y.self===y"
+  },
+  {
+    "name": "diamond",
+    "area": "clone",
+    "js": "let a={x:1},b=structuredClone({a,b:a});return b.a===b.b&&b.a!==a"
+  },
+  {
+    "name": "primitives",
+    "area": "clone",
+    "js": "let a=structuredClone([null,undefined,true,15,'x']);return a[0]===null&&a[1]===undefined&&a[2]&&a[3]===15&&a[4]==='x'"
+  },
+  {
+    "name": "sparse",
+    "area": "clone",
+    "js": "let a=Array(99);a[2]=undefined;a.note=7;let b=structuredClone(a);return b.length===99&&!(1 in b)&&2 in b&&b.note===7"
+  },
+  {
+    "name": "utf16",
+    "area": "clone",
+    "js": "const x='a\\ud800b';return structuredClone({[x]:x})[x]===x"
+  },
+  {
+    "name": "numbers",
+    "area": "clone",
+    "js": "let [p,n,z,q]=structuredClone([Infinity,-Infinity,-0,NaN]);return p===Infinity&&n===-Infinity&&Object.is(z,-0)&&Number.isNaN(q)"
+  },
+  {
+    "name": "bigint",
+    "area": "clone",
+    "js": "return structuredClone(-(2n**120n))===-(2n**120n)"
+  },
+  {
+    "name": "regexp",
+    "area": "clone",
+    "js": "const a=/abc/gi;a.lastIndex=4;let b=structuredClone(a);return b!==a&&b.flags==='gi'&&b.source==='abc'&&b.lastIndex===0"
+  },
+  {
+    "name": "date",
+    "area": "clone",
+    "js": "let a=structuredClone(new Date(-123));return a instanceof Date&&+a===-123"
+  },
+  {
+    "name": "invalid date",
+    "area": "clone",
+    "js": "return Number.isNaN(+structuredClone(new Date(NaN)))"
+  },
+  {
+    "name": "map cycle",
+    "area": "clone",
+    "js": "let m=new Map(),k={};m.set(k,m);let b=structuredClone({m,k});return b.m.get(b.k)===b.m"
+  },
+  {
+    "name": "set cycle",
+    "area": "clone",
+    "js": "let s=new Set([1]);s.add(s);let b=structuredClone(s);return b.size===2&&b.has(b)&&b.has(1)"
+  },
+  {
+    "name": "clamped",
+    "area": "clone",
+    "js": "let a=structuredClone(new Uint8ClampedArray([300]));return a[0]===255&&a instanceof Uint8ClampedArray"
+  },
+  {
+    "name": "aliased views",
+    "area": "clone",
+    "js": "let b=new ArrayBuffer(16);let [u,d,r]=structuredClone([new Uint16Array(b,2,3),new DataView(b,3,6),b]);return u.buffer===d.buffer&&r===u.buffer&&r!==b&&u.byteOffset===2&&u.length===3&&d.byteLength===6"
+  },
+  {
+    "name": "array types",
+    "area": "clone",
+    "js": "return [Int8Array,Uint8Array,Int16Array,Uint16Array,Int32Array,Uint32Array,Float32Array,Float64Array,BigInt64Array,BigUint64Array].every(T=>{let a=new T(4);let b=structuredClone(a);return b instanceof T&&b.length===4&&a.buffer!==b.buffer})"
+  },
+  {
+    "name": "boxed",
+    "area": "clone",
+    "js": "return [true,4.5,'x',16n].every(n=>{let a=Object(n),b=structuredClone(a);return typeof b==='object'&&a!==b&&b.valueOf()===n})"
+  },
+  {
+    "name": "error cause",
+    "area": "clone",
+    "js": "let c={};let a=new TypeError('bad',{cause:c});let b=structuredClone({a,c});return b.a instanceof TypeError&&b.a.cause===b.c&&b.a.message==='bad'&&!Object.keys(b.a).includes('cause')"
+  },
+  {
+    "name": "prototype",
+    "area": "clone",
+    "js": "class X{constructor(){this.a=1}}let x=structuredClone(new X());return Object.getPrototypeOf(x)===Object.prototype&&x.a===1"
+  },
+  {
+    "name": "proto data",
+    "area": "clone",
+    "js": "let b=structuredClone({['__proto__']:{x:7}});return Object.hasOwn(b,'__proto__')&&b.__proto__.x===7&&b.x===undefined"
+  },
+  {
+    "name": "getters",
+    "area": "clone",
+    "js": "let calls=0;const x={get a(){calls++;return 5}};let b=structuredClone(x);return calls===1&&Object.getOwnPropertyDescriptor(b,'a').value===5"
+  },
+  {
+    "name": "getter throws",
+    "area": "clone",
+    "js": "let e={};try{structuredClone({get a(){throw e}})}catch(x){return x===e}return false"
+  },
+  {
+    "name": "omit hidden",
+    "area": "clone",
+    "js": "let a={[Symbol()]:()=>1};Object.defineProperty(a,'x',{value:()=>2});return Reflect.ownKeys(structuredClone(a)).length===0"
+  },
+  {
+    "name": "transfer",
+    "area": "clone",
+    "js": "let b=new Uint8Array([1,9]);let c=structuredClone(b,{transfer:[b.buffer]});return c[1]===9&&b.buffer.byteLength===0"
+  },
+  {
+    "name": "transfer unreachable",
+    "area": "clone",
+    "js": "let b=new ArrayBuffer(8);return structuredClone(2,{transfer:[b]})===2&&b.byteLength===0"
+  },
+  {
+    "name": "duplicate transfer",
+    "area": "clone",
+    "js": "let b=new ArrayBuffer(4);try{structuredClone(b,{transfer:[b,b]})}catch(e){return e.name==='DataCloneError'&&b.byteLength===4}return false"
+  },
+  {
+    "name": "invalid transfer rollback",
+    "area": "clone",
+    "js": "let b=new ArrayBuffer(4);try{structuredClone([b,()=>1],{transfer:[b]})}catch(e){return e.name==='DataCloneError'&&b.byteLength===4}return false"
+  },
+  {
+    "name": "detached",
+    "area": "clone",
+    "js": "let b=new ArrayBuffer(2);structuredClone(b,{transfer:[b]});try{structuredClone(b)}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "name": "file",
+    "area": "clone",
+    "js": "let a=new File(['ab',new Uint8Array([1])],'a.txt',{type:'TEXT/PLAIN',lastModified:123});let b=structuredClone(a);return b!==a&&b instanceof File&&b instanceof Blob&&b.name==='a.txt'&&b.size===3&&b.type==='text/plain'&&b.lastModified===123"
+  },
+  {
+    "name": "blob",
+    "area": "clone",
+    "js": "let a=new Blob(['caf\u00e9'],{type:'TEXT/HTML'});let b=structuredClone([a,a]);return b[0]===b[1]&&b[0]!==a&&b[0] instanceof Blob&&b[0].size===5&&b[0].type==='text/html'"
+  },
+  {
+    "name": "dom exception",
+    "area": "clone",
+    "js": "let d=structuredClone(new DOMException('gone','NotFoundError'));return d.name==='NotFoundError'&&d.message==='gone'&&d.code===8&&d instanceof DOMException"
+  },
+  {
+    "name": "clone error class",
+    "area": "clone",
+    "js": "try{structuredClone(Symbol())}catch(e){return e instanceof DOMException&&e.code===25}return false"
+  },
+  {
+    "name": "iterable transfer",
+    "area": "clone",
+    "js": "let b=new ArrayBuffer(6);let x=structuredClone(b,{transfer:new Set([b])});return x.byteLength===6&&b.byteLength===0"
+  },
+  {
+    "name": "resizable array buffer",
+    "area": "clone",
+    "js": "let b=new ArrayBuffer(4,{maxByteLength:10});let c=structuredClone(b);c.resize(9);return c.resizable&&c.maxByteLength===10&&c.byteLength===9&&b.byteLength===4"
+  },
+  {
+    "name": "float16",
+    "area": "clone",
+    "js": "let a=new Float16Array([2.5]);let b=structuredClone(a);return b instanceof Float16Array&&b[0]===2.5"
+  },
+  {
+    "name": "circular error",
+    "area": "clone",
+    "js": "let a=new Error('e');a.cause=a;let b=structuredClone(a);return b.message==='e'&&b.cause===b"
+  },
+  {
+    "name": "builtin prototype",
+    "area": "clone",
+    "js": "let orig=Date;globalThis.Date=function(){throw Error()};let b=structuredClone(new orig(15));globalThis.Date=orig;return b instanceof orig&&+b===15"
+  },
+  {
+    "name": "reject Symbol()",
+    "area": "clone",
+    "js": "try{structuredClone(Symbol())}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "name": "reject ()=>1",
+    "area": "clone",
+    "js": "try{structuredClone(()=>1)}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "name": "reject new WeakMap()",
+    "area": "clone",
+    "js": "try{structuredClone(new WeakMap())}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "name": "reject new WeakSet()",
+    "area": "clone",
+    "js": "try{structuredClone(new WeakSet())}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "name": "reject new Proxy({},{})",
+    "area": "clone",
+    "js": "try{structuredClone(new Proxy({},{}))}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "name": "reject Promise.resolve(0)",
+    "area": "clone",
+    "js": "try{structuredClone(Promise.resolve(0))}catch(e){return e.name==='DataCloneError'}return false"
+  },
+  {
+    "name": "reject Object(Symbol())",
+    "area": "clone",
+    "js": "try{structuredClone(Object(Symbol()))}catch(e){return e.name==='DataCloneError'}return false"
+  }
+]

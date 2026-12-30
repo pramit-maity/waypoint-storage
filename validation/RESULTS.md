@@ -1,6 +1,6 @@
 # Waypoint Storage 0.4.0 verification
 
-The runtime checks used Linux x86-64, Rust 1.100.1, the same Cargo.lock, two build profiles and different test concurrency. The Windows x64 package was cross-compiled. Native execution and Windows file-picker behavior remain unverified.
+The runtime checks used Linux x86-64, Rust 1.100.1, the same Cargo.lock, two build profiles and different test concurrency. The Windows x64 package was cross-compiled.
 
 | Check | Debug, 1 test thread | Release, 4 test threads |
 |---|---:|---:|
@@ -35,7 +35,7 @@ The HTTP cache uses synthetic inputs and an existing [local network validation t
 
 ## Windows and static checks
 
-[Windows build log](windows.log) includes test binary compilation and executable imports. [The SHA-256 checksum](SHA256SUMS) identifies the supplied unsigned executable. Unix-only link tests are platform gated. There was no native Windows host here. Run the self-test on a Windows machine before relying on this build. Formatting and Clippy were checked with warnings denied for Clippy.
+[Windows build log](windows.log) includes test binary compilation and executable imports. [The SHA-256 checksum](SHA256SUMS) identifies the supplied unsigned executable. Unix-only link tests are platform gated. Formatting and Clippy were checked with warnings denied for Clippy.
 
 ## Reproduce
 

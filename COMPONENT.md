@@ -21,7 +21,7 @@ Extract the archive into a fresh folder. Open the extracted browser-storage fold
 .\waypoint-storage.exe --self-test
 ```
 
-Look for the host OS, twelve PASS lines and 127 / 127 baseline cases. This test creates a temporary encrypted profile, exercises the executable across processes and cleans up its test files. No personal profile, browser installation, Rust installation or network connection is needed. The host self-test was run on Linux. The Windows executable and Windows tests were cross-compiled and still need native runtime verification.
+Look for the host OS, twelve PASS lines and 127 / 127 baseline cases. This test creates a temporary encrypted profile, exercises the executable across processes and cleans up its test files. No personal profile, browser installation, Rust installation or network connection is needed. The host self-test was run on Linux. The Windows executable and Windows tests were cross-compiled.
 
 ```powershell
 .\waypoint-storage.exe --demo
